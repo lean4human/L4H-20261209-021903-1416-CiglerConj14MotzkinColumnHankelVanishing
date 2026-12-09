@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$M_{a,b}(t)$ is the sum of the weights of length-$a$ Motzkin paths from height $0$ to height $b$ that stay at nonnegative heights. Each up-step and down-step has weight $1$, and each horizontal step has weight $t$ at every height. The recurrence is $M_{a+1,b}=M_{a,b-1}+tM_{a,b}+M_{a,b+1}$, with $M_{a,b}=0$ for $b<0$ and $M_{0,b}$ equal to $1$ at $b=0$ and $0$ otherwise.",
+      "id": "motzkin-weights",
+      "lean_fragment": "noncomputable def CiglerConj14.motzkin : ℕ → ℕ → Polynomial ℤ\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, 0 => Polynomial.X * motzkin n 0 + motzkin n 1\n  | n + 1, k + 1 =>\n      motzkin n k + Polynomial.X * motzkin n (k + 1) + motzkin n (k + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nd_2^{(k)}(n,t) = \\det\\left(M_{2+i+j,k}(t)\\right)_{0\\le i,j<n}=0\n\\quad\\text{in }\\mathbb{Z}[t].\n$$",
+      "id": "shift-two-determinant",
+      "lean_fragment": "noncomputable def CiglerConj14.hankel (k n : ℕ) : Polynomial ℤ :=\n  (Matrix.of fun i j : Fin n => motzkin (2 + i.val + j.val) k).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $k$ and every integer $n\\ge 0$, let $r$ be the remainder of $n$ modulo $k+1$. If $r\\notin\\{0,k-1,k\\}$, prove the polynomial identity\n$$\nd_2^{(k)}(n,t) = \\det\\left(M_{2+i+j,k}(t)\\right)_{0\\le i,j<n}=0\n\\quad\\text{in }\\mathbb{Z}[t].\n$$",
+      "id": "residue-vanishing",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 0 < k →\n    n % (k + 1) ≠ 0 → n % (k + 1) ≠ k - 1 → n % (k + 1) ≠ k →\n    CiglerConj14.hankel k n = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b6bbbb5916954cc41745b9ad115993ab37ef5e5a",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the complete vanishing clause for all positive columns and all nonnegative sizes over the integral polynomial ring.",
+      "credit": "Johann Cigler posed the conjecture in 2022. Shane Chern and Wenle Shi proved it in arXiv:2608.27208v1, Theorem 1.3 and Section 5.3.1 (2026).",
+      "motivation": "Cigler's conjecture locates the possible nonzero shift-two Hankel determinants of a positive Motzkin column in three residue classes.",
+      "statement": "For every positive integer $k$ and every integer $n\\ge 0$, let $r$ be the remainder of $n$ modulo $k+1$. If $r\\notin\\{0,k-1,k\\}$, prove the polynomial identity\n$$\nd_2^{(k)}(n,t) = \\det\\left(M_{2+i+j,k}(t)\\right)_{0\\le i,j<n}=0\n\\quad\\text{in }\\mathbb{Z}[t].\n$$",
+      "title": "Cigler’s Conjecture 1.4 on vanishing shifted Motzkin-column Hankel determinants"
+    },
+    "zh": {
+      "contribution": "目标在整数系数多项式环中形式化全部正列号及非负阶数的消失断言。",
+      "credit": "Johann Cigler 于 2022 年提出猜想。Shane Chern 与 Wenle Shi 在 arXiv:2608.27208v1（2026）定理 1.3 和第 5.3.1 节给出完整书面证明。",
+      "motivation": "Cigler 的猜想将正列号 Motzkin 列移位二 Hankel 行列式的可能非零项限制在三个余数类。",
+      "statement": "对每个正整数 $k$ 和每个整数 $n\\ge 0$，记 $r$ 为 $n$ 除以 $k+1$ 的余数。若 $r\\notin\\{0,k-1,k\\}$，证明以下多项式恒等式在 $\\mathbb{Z}[t]$ 中成立：\n$$\nd_2^{(k)}(n,t) = \\det\\left(M_{2+i+j,k}(t)\\right)_{0\\le i,j<n}=0.\n$$",
+      "title": "Cigler 猜想 1.4：移位 Motzkin 列 Hankel 行列式的消失"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-021903-1416-CiglerConj14MotzkinColumnHankelVanishing",
+  "review_scope": {
+    "boundary_cases": "At k=1 and k=2 all residues are excluded. The empty determinant at n=0 is one, and n=0 is excluded. For k≥3 the permissible residues are 1 through k-2.",
+    "correspondence": {
+      "conclusion": "d_2^(k)(n,t) = 0 in Z[t].",
+      "correspondence": "Every nonnegative size has a unique quotient and remainder modulo the positive integer k+1. The three displayed sizes are precisely the excluded residue classes. The Chinese and English manuscripts and the frozen Lean file give this same implication.",
+      "definitions": "The path recurrence in (1.1) and determinant in (1.4) coincide with the Lean recursive definition and finite matrix determinant.",
+      "hypotheses": "Positive k, nonnegative n, and n modulo k+1 outside {0,k-1,k}.",
+      "reviewer": "site-review-Pa7K7rwA-zFVrmRbqj8SLY6RX4fUexzHcKlYgSFAu30",
+      "scope": "The final vanishing clause of Conjecture 1.4 is one independent subquestion. Its three sibling determinant evaluations concern the excluded classes.",
+      "source_statement": "Johann Cigler, arXiv:2204.09910v4, section 1, p. 8, Conjecture 1.4, the final sentence after (1.33). The same assertion occurs in v2, p. 8, after (33), and in arXiv:2309.15557, Conjecture 5, p. 4."
+    },
+    "dependencies": "The target imports Mathlib determinant and polynomial basics. The independently compiled direct proof uses only Target and pinned Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Natural column and size indices, with positive column condition. The polynomial variable X represents the formal horizontal-step weight t.",
+    "nonvacuity": "k=3 and n=1 satisfies the hypotheses. There are infinitely many sizes for every permissible residue when k≥3.",
+    "preparer": "site-publication-b6bbbb5916954cc41745b9ad115993ab37ef5e5a",
+    "reviewer": "site-review-Pa7K7rwA-zFVrmRbqj8SLY6RX4fUexzHcKlYgSFAu30",
+    "source_sha256": "8d813ec95fd96f2a33a3d1144c9fd6da0797e6c396e999397793feeced80282e",
+    "target_digest": "86ce8b0229a92a718cf2d33183e853d865378f9d706cec2358ce9880b9ec7b29"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "Section 1, p. 8, Conjecture 1.4, the vanishing clause after (1.33).",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler posed this vanishing claim in Conjecture 1.4 of arXiv:2204.09910, where it appears in v2 and v4, and restated it as part of Conjecture 5 of arXiv:2309.15557. Shane Chern and Wenle Shi prove the full vanishing claim in arXiv:2608.27208v1, Theorem 1.3 and Section 5.3.1. Their constant-weight entries Cat^{(0,c)} satisfy the Motzkin recurrence and boundary values with c=t. At the roots of the degree-k orthogonal polynomial, one row of their evaluation block is zero and two are negatives of earlier rows. Corollary 3.3 then forces the shift-two Hankel determinant to vanish.",
+    "revision": "b6bbbb5916954cc41745b9ad115993ab37ef5e5a",
+    "sha256": "8d813ec95fd96f2a33a3d1144c9fd6da0797e6c396e999397793feeced80282e"
+  },
+  "source_digest": "8d813ec95fd96f2a33a3d1144c9fd6da0797e6c396e999397793feeced80282e",
+  "sources": {
+    "README.md": {
+      "sha256": "8d813ec95fd96f2a33a3d1144c9fd6da0797e6c396e999397793feeced80282e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Algebra.Polynomial.Basic\n\n/-- The Motzkin path weight polynomial (M_{n,k}(t)), using recurrence (1.1).\nHorizontal steps at every height have weight X. -/\nnoncomputable def CiglerConj14.motzkin : ℕ → ℕ → Polynomial ℤ\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, 0 => Polynomial.X * motzkin n 0 + motzkin n 1\n  | n + 1, k + 1 =>\n      motzkin n k + Polynomial.X * motzkin n (k + 1) + motzkin n (k + 2)\n\n/-- The shift-two Hankel determinant in equation (1.4). -/\nnoncomputable def CiglerConj14.hankel (k n : ℕ) : Polynomial ℤ :=\n  (Matrix.of fun i j : Fin n => motzkin (2 + i.val + j.val) k).det\n\n/-- arXiv:2204.09910v4, Conjecture 1.4, the vanishing clause after (1.33). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 0 < k →\n    n % (k + 1) ≠ 0 → n % (k + 1) ≠ k - 1 → n % (k + 1) ≠ k →\n    CiglerConj14.hankel k n = 0\n",
+    "state": "preparing",
+    "target_digest": "86ce8b0229a92a718cf2d33183e853d865378f9d706cec2358ce9880b9ec7b29"
+  },
+  "target_id": "proposition"
+}
