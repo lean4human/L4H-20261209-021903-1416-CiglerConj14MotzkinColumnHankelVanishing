@@ -24,6 +24,30 @@
           "value": "本断言把正列号 Motzkin 列的移位二 Hankel 行列式序列的可能非零项限制在三个余数类，对任意水平步权重均成立。"
         }
       },
+      "review": {
+        "boundary_cases": "At k=1 and k=2 all residues are excluded. The empty determinant at n=0 is one, and n=0 is excluded. For k≥3 the permissible residues are 1 through k-2.",
+        "correspondence": {
+          "conclusion": "d_2^(k)(n,t) = 0 in Z[t].",
+          "correspondence": "Every nonnegative size has a unique quotient and remainder modulo the positive integer k+1. The three displayed sizes are precisely the excluded residue classes. The Chinese and English manuscripts and the frozen Lean file give this same implication.",
+          "definitions": "The path recurrence in (1.1) and determinant in (1.4) coincide with the Lean recursive definition and finite matrix determinant.",
+          "hypotheses": "Positive k, nonnegative n, and n modulo k+1 outside {0,k-1,k}.",
+          "reviewer": "site-review-Pa7K7rwA-zFVrmRbqj8SLY6RX4fUexzHcKlYgSFAu30",
+          "scope": "The final vanishing clause of Conjecture 1.4 is one independent subquestion. Its three sibling determinant evaluations concern the excluded classes.",
+          "source_statement": "Johann Cigler, arXiv:2204.09910v4, section 1, p. 8, Conjecture 1.4, the final sentence after (1.33). The same assertion occurs in v2, p. 8, after (33), and in arXiv:2309.15557, Conjecture 5, p. 4."
+        },
+        "dependencies": "The target imports Mathlib determinant and polynomial basics. The independently compiled direct proof uses only Target and pinned Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Natural column and size indices, with positive column condition. The polynomial variable X represents the formal horizontal-step weight t.",
+        "evidence": {
+          "audit_sha256": "20a5ca56869a23220ace9a7f67a4ea84d452f5eb64d86f62d1190de706ce0781",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ffad8b74da733bbd7e1d546846a58d70540e28847a1abd75cf1941d4ff09ad2"
+        },
+        "nonvacuity": "k=3 and n=1 satisfies the hypotheses. There are infinitely many sizes for every permissible residue when k≥3.",
+        "preparer": "site-publication-b6bbbb5916954cc41745b9ad115993ab37ef5e5a",
+        "reviewer": "site-review-Pa7K7rwA-zFVrmRbqj8SLY6RX4fUexzHcKlYgSFAu30",
+        "source_sha256": "8d813ec95fd96f2a33a3d1144c9fd6da0797e6c396e999397793feeced80282e",
+        "target_digest": "86ce8b0229a92a718cf2d33183e853d865378f9d706cec2358ce9880b9ec7b29"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "b6bbbb5916954cc41745b9ad115993ab37ef5e5a",
         "sha256": "8d813ec95fd96f2a33a3d1144c9fd6da0797e6c396e999397793feeced80282e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "86ce8b0229a92a718cf2d33183e853d865378f9d706cec2358ce9880b9ec7b29"
     }
   }

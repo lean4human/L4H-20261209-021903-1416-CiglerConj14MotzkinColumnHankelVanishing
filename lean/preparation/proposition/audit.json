@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero only height zero has weight one. Negative height terms vanish via the separate zero-height clause.",
+      "clause": "motzkin-weights",
+      "conclusion": "The recurrence defines precisely the weight polynomial in the original Eq. (1.1).",
+      "definitions": "The base case is the indicator of height zero. Height zero permits horizontal arrivals and down arrivals from height one. At positive height the three summands correspond to up, horizontal and down arrivals.",
+      "dependencies": "The target imports Mathlib determinant and polynomial basics. The independently compiled direct proof uses only Target and pinned Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Paths stay at nonnegative heights and have up/down step weight one and horizontal weight X.",
+      "nonvacuity": "At length one the height-zero weight is X and height-one weight is 1.",
+      "quantifiers": "For all nonnegative path lengths and final heights.",
+      "scope_and_credit": "Johann Cigler defines the constant horizontal-step weighted Motzkin triangle on p. 1 of arXiv:2204.09910v4, with the three-term recurrence in (1.1). The frozen recursion is exactly this definition, including the boundary at height zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has empty determinant equal to one. Size zero lies in an excluded class.",
+      "clause": "shift-two-determinant",
+      "conclusion": "The determinant expression is precisely d_2^(k)(n,t) from Eq. (1.4).",
+      "definitions": "Matrix.of over Fin n has entry M_(2+i+j,k). Matrix.det is a polynomial over the integers.",
+      "dependencies": "The target imports Mathlib determinant and polynomial basics. The independently compiled direct proof uses only Target and pinned Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The shift is exactly two and the same column k is used throughout.",
+      "nonvacuity": "For k=3 and n=1 the single matrix entry is M_(2,3)=0.",
+      "quantifiers": "All natural sizes n and positive column indices k in the target.",
+      "scope_and_credit": "Cigler defines Hankel minors of the column in (1.4), p. 2, sets the empty determinant to one, and uses the specific shift m=2 in Conjecture 1.4 on p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=1 and k=2 the antecedent is impossible. For n=0 the first exclusion fails, consistent with the empty determinant one.",
+      "clause": "residue-vanishing",
+      "conclusion": "The entire polynomial determinant equals zero in every remaining residue class.",
+      "definitions": "The natural remainder modulo k+1 is in [0,k]. For k>0, k-1 is the ordinary predecessor.",
+      "dependencies": "The target imports Mathlib determinant and polynomial basics. The independently compiled direct proof uses only Target and pinned Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The three inequalities exclude exactly 0, k-1 and k, the sizes of the other three formulas in (1.33).",
+      "nonvacuity": "For k=3, n=1 or n=5 meets every antecedent. In general k≥3 and n congruent to 1 through k-2 are covered.",
+      "quantifiers": "Every k>0 and n≥0, without restriction to a finite range or specialized horizontal weight.",
+      "scope_and_credit": "Cigler v4, p. 8, final clause of Conjecture 1.4. Shane Chern and Wenle Shi, arXiv:2608.27208v1, Theorem 1.3 and §5.3.1, prove this full clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ffad8b74da733bbd7e1d546846a58d70540e28847a1abd75cf1941d4ff09ad2",
+  "repository": "lean4human/L4H-20261209-021903-1416-CiglerConj14MotzkinColumnHankelVanishing",
+  "reviewer_operation": "site-review-Pa7K7rwA-zFVrmRbqj8SLY6RX4fUexzHcKlYgSFAu30",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Johann Cigler, arXiv:2204.09910v4, section 1, p. 8, Conjecture 1.4, the final sentence after (1.33). The same assertion occurs in v2, p. 8, after (33), and in arXiv:2309.15557, Conjecture 5, p. 4. Equation (1.1), (1.4), and the positive-column convention before (1.23) specify every object and quantifier. The original conjecture was posed by Johann Cigler. Chern–Shi Theorem 1.3 uses Cat^(0,c), which has exactly the same recurrence and initial values with c=t. Their Section 5.3.1 proves the relevant rank deficiency for every 1≤r≤k−2. The published request, bilingual text, frozen preparation and formal Target.lean agree. The direct solution was independently compiled against the frozen target and uses only standard permitted axioms.",
+  "source_digest": "8d813ec95fd96f2a33a3d1144c9fd6da0797e6c396e999397793feeced80282e",
+  "target_id": "proposition"
+}
